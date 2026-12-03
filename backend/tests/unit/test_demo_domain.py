@@ -166,6 +166,15 @@ def test_day_routes_respect_time_budget_and_report_dropped() -> None:
     assert [[s.id for s in d.stops] for d in again.days] == [[s.id for s in d.stops] for d in plan.days]
 
 
+def test_days_are_balanced_when_capacity_allows() -> None:
+    plan = plan_days(
+        _stops(18), (25.14, 55.23), days=3, work_minutes=420, travel=TravelModel(), solution_limit=100
+    )
+    sizes = [len(d.stops) for d in plan.days]
+    assert not plan.dropped and sum(sizes) == 18
+    assert min(sizes) > 0 and max(sizes) - min(sizes) <= 3, sizes
+
+
 def test_nav_links_chunk_waypoints_and_chain() -> None:
     stops = _stops(20)
     links = nav_links((25.14, 55.23), stops, max_waypoints=8)

@@ -17,6 +17,15 @@ export type ImportSchema = Schemas["ImportSchemaOut"];
 export type Account = Schemas["AccountOut"];
 export type Review = Schemas["ReviewOut"];
 export type ImportKind = ImportJob["kind"];
+export type Profile = Schemas["ProfileOut"];
+export type Spec = Schemas["DiscoveryProfileSpec"];
+export type Area = Schemas["AreaOut"];
+export type Run = Schemas["RunOut"];
+export type MapData = Schemas["MapOut"];
+export type MapPoint = Schemas["MapPoint"];
+export type MapCell = Schemas["MapCell"];
+export type Plan = Schemas["PlanOut"];
+export type PlanParams = Schemas["PlanParams"];
 
 export class ApiError extends Error {
   constructor(

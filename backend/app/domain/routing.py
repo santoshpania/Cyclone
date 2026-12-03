@@ -154,6 +154,9 @@ def plan_days(
     cb = routing.RegisterTransitCallback(time_cb)
     routing.SetArcCostEvaluatorOfAllVehicles(cb)
     routing.AddDimension(cb, 0, work_minutes, True, "time")
+    # Penalise the longest day so work spreads across days instead of packing a few and leaving
+    # others empty (pure travel minimisation would happily do that).
+    routing.GetDimensionOrDie("time").SetGlobalSpanCostCoefficient(100)
     penalty = 100_000  # dropping a stop is allowed but expensive
     for node in range(1, n):
         routing.AddDisjunction([manager.NodeToIndex(node)], penalty)

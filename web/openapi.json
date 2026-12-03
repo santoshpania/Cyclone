@@ -166,6 +166,39 @@
         "title": "AccountPage",
         "type": "object"
       },
+      "AreaOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "radius_km": {
+            "title": "Radius Km",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "lat",
+          "lng",
+          "radius_km"
+        ],
+        "title": "AreaOut",
+        "type": "object"
+      },
       "Body_upload_workspaces__workspace_id__imports_post": {
         "properties": {
           "file": {
@@ -248,6 +281,118 @@
         ],
         "title": "CompanyProfile",
         "type": "object"
+      },
+      "DiscoveryProfileSpec": {
+        "properties": {
+          "disqualifiers": {
+            "items": {
+              "$ref": "#/components/schemas/Disqualifier"
+            },
+            "maxItems": 10,
+            "title": "Disqualifiers",
+            "type": "array"
+          },
+          "icp_summary": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Icp Summary",
+            "type": "string"
+          },
+          "pitch": {
+            "$ref": "#/components/schemas/PitchSettings"
+          },
+          "schema_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "maxItems": 12,
+            "title": "Signals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "icp_summary",
+          "segments"
+        ],
+        "title": "DiscoveryProfileSpec",
+        "type": "object"
+      },
+      "Disqualifier": {
+        "properties": {
+          "extractor": {
+            "enum": [
+              "field_equals",
+              "field_in",
+              "keyword_present"
+            ],
+            "title": "Extractor",
+            "type": "string"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/Feature"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "extractor",
+          "feature"
+        ],
+        "title": "Disqualifier",
+        "type": "object"
+      },
+      "Extractor": {
+        "enum": [
+          "numeric_threshold",
+          "field_equals",
+          "field_in",
+          "keyword_present",
+          "field_present"
+        ],
+        "title": "Extractor",
+        "type": "string"
+      },
+      "Feature": {
+        "description": "Features available for every discovered business (from Places Details). Generic, not industry data.",
+        "enum": [
+          "rating",
+          "review_count",
+          "business_status",
+          "types",
+          "primary_type",
+          "name",
+          "website",
+          "phone"
+        ],
+        "title": "Feature",
+        "type": "string"
       },
       "FieldMapping": {
         "properties": {
@@ -476,6 +621,554 @@
         "title": "ImportSchemaOut",
         "type": "object"
       },
+      "MapCell": {
+        "properties": {
+          "active_customers": {
+            "title": "Active Customers",
+            "type": "integer"
+          },
+          "coverage_class": {
+            "title": "Coverage Class",
+            "type": "string"
+          },
+          "data_confidence": {
+            "title": "Data Confidence",
+            "type": "number"
+          },
+          "h3": {
+            "title": "H3",
+            "type": "string"
+          },
+          "icp_prospects": {
+            "title": "Icp Prospects",
+            "type": "integer"
+          },
+          "lapsed_customers": {
+            "title": "Lapsed Customers",
+            "type": "integer"
+          },
+          "penetration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Penetration"
+          }
+        },
+        "required": [
+          "h3",
+          "coverage_class",
+          "penetration",
+          "active_customers",
+          "lapsed_customers",
+          "icp_prospects",
+          "data_confidence"
+        ],
+        "title": "MapCell",
+        "type": "object"
+      },
+      "MapOut": {
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/MapCell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/MapPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "profile_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Id"
+          }
+        },
+        "required": [
+          "points",
+          "cells",
+          "profile_id"
+        ],
+        "title": "MapOut",
+        "type": "object"
+      },
+      "MapPoint": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "lat",
+          "lng",
+          "score",
+          "why"
+        ],
+        "title": "MapPoint",
+        "type": "object"
+      },
+      "PitchSettings": {
+        "properties": {
+          "guidance": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Guidance",
+            "type": "string"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Languages",
+            "type": "array"
+          },
+          "tone": {
+            "default": "consultative",
+            "maxLength": 40,
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "title": "PitchSettings",
+        "type": "object"
+      },
+      "PlacesQuery": {
+        "properties": {
+          "included_type": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{1,40}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Included Type"
+          },
+          "text_query": {
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Text Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text_query"
+        ],
+        "title": "PlacesQuery",
+        "type": "object"
+      },
+      "PlanCreate": {
+        "properties": {
+          "name": {
+            "default": "Coverage plan",
+            "maxLength": 120,
+            "title": "Name",
+            "type": "string"
+          },
+          "params": {
+            "$ref": "#/components/schemas/PlanParams"
+          }
+        },
+        "required": [
+          "params"
+        ],
+        "title": "PlanCreate",
+        "type": "object"
+      },
+      "PlanDay": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "day_index": {
+            "title": "Day Index",
+            "type": "integer"
+          },
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "nav_links": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Nav Links",
+            "type": "array"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/PlanStop"
+            },
+            "title": "Stops",
+            "type": "array"
+          },
+          "work_minutes": {
+            "title": "Work Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day_index",
+          "date",
+          "nav_links",
+          "distance_km",
+          "work_minutes",
+          "stops"
+        ],
+        "title": "PlanDay",
+        "type": "object"
+      },
+      "PlanOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "territories": {
+            "items": {
+              "$ref": "#/components/schemas/PlanTerritory"
+            },
+            "title": "Territories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "params",
+          "summary",
+          "territories",
+          "created_at"
+        ],
+        "title": "PlanOut",
+        "type": "object"
+      },
+      "PlanParams": {
+        "properties": {
+          "day_start": {
+            "default": "09:00:00",
+            "format": "time",
+            "title": "Day Start",
+            "type": "string"
+          },
+          "days": {
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "generate_pitches": {
+            "default": true,
+            "title": "Generate Pitches",
+            "type": "boolean"
+          },
+          "include_lapsed": {
+            "default": true,
+            "title": "Include Lapsed",
+            "type": "boolean"
+          },
+          "max_stops": {
+            "default": 400,
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Max Stops",
+            "type": "integer"
+          },
+          "min_score": {
+            "default": 50,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "type": "integer"
+          },
+          "office": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Office"
+          },
+          "reps": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Reps",
+            "type": "array"
+          },
+          "service_minutes": {
+            "default": 30,
+            "maximum": 240.0,
+            "minimum": 5.0,
+            "title": "Service Minutes",
+            "type": "integer"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "work_minutes": {
+            "default": 480,
+            "maximum": 720.0,
+            "minimum": 60.0,
+            "title": "Work Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reps",
+          "days"
+        ],
+        "title": "PlanParams",
+        "type": "object"
+      },
+      "PlanStop": {
+        "properties": {
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "eta": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "order": {
+            "title": "Order",
+            "type": "integer"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "pitch_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pitch Ar"
+          },
+          "pitch_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pitch En"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order",
+          "eta",
+          "account_id",
+          "name",
+          "status",
+          "score",
+          "lat",
+          "lng",
+          "phone",
+          "pitch_en",
+          "pitch_ar"
+        ],
+        "title": "PlanStop",
+        "type": "object"
+      },
+      "PlanTerritory": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/PlanDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "rep": {
+            "title": "Rep",
+            "type": "string"
+          },
+          "stop_count": {
+            "title": "Stop Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rep",
+          "stop_count",
+          "days"
+        ],
+        "title": "PlanTerritory",
+        "type": "object"
+      },
       "PreviewOut": {
         "properties": {
           "problems": {
@@ -522,6 +1215,87 @@
           "errors"
         ],
         "title": "PreviewRow",
+        "type": "object"
+      },
+      "ProfileCreate": {
+        "properties": {
+          "icp_text": {
+            "maxLength": 3000,
+            "minLength": 10,
+            "title": "Icp Text",
+            "type": "string"
+          },
+          "signals_text": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Signals Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "icp_text"
+        ],
+        "title": "ProfileCreate",
+        "type": "object"
+      },
+      "ProfileOut": {
+        "properties": {
+          "compiled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryProfileSpec"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "compiler": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compiler"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "input": {
+            "additionalProperties": true,
+            "title": "Input",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "status",
+          "input",
+          "compiled",
+          "compiler",
+          "created_at"
+        ],
+        "title": "ProfileOut",
         "type": "object"
       },
       "ReviewDecision": {
@@ -577,6 +1351,259 @@
           "candidate"
         ],
         "title": "ReviewOut",
+        "type": "object"
+      },
+      "RunCreate": {
+        "properties": {
+          "area_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Key"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "radius_km": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.2,
+                "maximum": 15.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius Km"
+          }
+        },
+        "title": "RunCreate",
+        "type": "object"
+      },
+      "RunOut": {
+        "properties": {
+          "actual_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Cost Usd"
+          },
+          "budget_usd": {
+            "title": "Budget Usd",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "est_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Est Cost Usd"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "stats": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stats"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "budget_usd",
+          "est_cost_usd",
+          "actual_cost_usd",
+          "stats",
+          "created_at",
+          "finished_at"
+        ],
+        "title": "RunOut",
+        "type": "object"
+      },
+      "Segment": {
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9_]{1,32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "places_queries": {
+            "items": {
+              "$ref": "#/components/schemas/PlacesQuery"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Places Queries",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "places_queries"
+        ],
+        "title": "Segment",
+        "type": "object"
+      },
+      "Signal": {
+        "properties": {
+          "extractor": {
+            "$ref": "#/components/schemas/Extractor"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/Feature"
+          },
+          "gte": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gte"
+          },
+          "id": {
+            "pattern": "^[a-z0-9_]{1,32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Keywords",
+            "type": "array"
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "lte": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lte"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Values",
+            "type": "array"
+          },
+          "weight": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "extractor",
+          "feature",
+          "weight"
+        ],
+        "title": "Signal",
         "type": "object"
       },
       "TargetOut": {
@@ -882,6 +1909,31 @@
           }
         },
         "summary": "Health",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/meta/areas": {
+      "get": {
+        "operationId": "list_areas_meta_areas_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AreaOut"
+                  },
+                  "title": "Response List Areas Meta Areas Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Areas",
         "tags": [
           "meta"
         ]
@@ -1285,6 +2337,275 @@
         "summary": "List Accounts",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/discovery-runs": {
+      "get": {
+        "operationId": "list_discovery_runs_workspaces__workspace_id__discovery_runs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunOut"
+                  },
+                  "title": "Response List Discovery Runs Workspaces  Workspace Id  Discovery Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Discovery Runs",
+        "tags": [
+          "discovery"
+        ]
+      },
+      "post": {
+        "description": "Plan a run and price it. Nothing is spent until the run is confirmed.",
+        "operationId": "create_discovery_run_workspaces__workspace_id__discovery_runs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Discovery Run",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/discovery-runs/{run_id}": {
+      "get": {
+        "operationId": "get_discovery_run_workspaces__workspace_id__discovery_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Discovery Run",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/discovery-runs/{run_id}/confirm": {
+      "post": {
+        "operationId": "confirm_discovery_run_workspaces__workspace_id__discovery_runs__run_id__confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Discovery Run",
+        "tags": [
+          "discovery"
         ]
       }
     },
@@ -1790,6 +3111,76 @@
         ]
       }
     },
+    "/workspaces/{workspace_id}/map": {
+      "get": {
+        "operationId": "map_data_workspaces__workspace_id__map_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 5000,
+              "maximum": 5000,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Map Data",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
     "/workspaces/{workspace_id}/match-reviews": {
       "get": {
         "operationId": "list_reviews_workspaces__workspace_id__match_reviews_get",
@@ -1937,6 +3328,571 @@
         "summary": "Decide",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/plans": {
+      "get": {
+        "operationId": "list_plans_workspaces__workspace_id__plans_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanOut"
+                  },
+                  "title": "Response List Plans Workspaces  Workspace Id  Plans Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Plans",
+        "tags": [
+          "discovery"
+        ]
+      },
+      "post": {
+        "operationId": "create_coverage_plan_workspaces__workspace_id__plans_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Coverage Plan",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/plans/{plan_id}": {
+      "get": {
+        "operationId": "get_plan_workspaces__workspace_id__plans__plan_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_routes",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Include Routes",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Plan",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/plans/{plan_id}/export": {
+      "get": {
+        "operationId": "export_plan_workspaces__workspace_id__plans__plan_id__export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "fmt",
+            "required": false,
+            "schema": {
+              "default": "xlsx",
+              "enum": [
+                "csv",
+                "xlsx"
+              ],
+              "title": "Fmt",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Plan",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/profiles": {
+      "get": {
+        "operationId": "list_profiles_workspaces__workspace_id__profiles_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProfileOut"
+                  },
+                  "title": "Response List Profiles Workspaces  Workspace Id  Profiles Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Profiles",
+        "tags": [
+          "discovery"
+        ]
+      },
+      "post": {
+        "description": "Compile plain-language ICP into a draft spec with Gemini. The user reviews before activating.",
+        "operationId": "create_profile_workspaces__workspace_id__profiles_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Profile",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/profiles/{profile_id}": {
+      "put": {
+        "description": "Edit a draft. Active profiles are immutable (DB trigger); create a new version instead.",
+        "operationId": "update_profile_workspaces__workspace_id__profiles__profile_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Profile Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscoveryProfileSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Profile",
+        "tags": [
+          "discovery"
+        ]
+      }
+    },
+    "/workspaces/{workspace_id}/profiles/{profile_id}/activate": {
+      "post": {
+        "operationId": "activate_profile_workspaces__workspace_id__profiles__profile_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Profile Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Activate Profile",
+        "tags": [
+          "discovery"
         ]
       }
     }

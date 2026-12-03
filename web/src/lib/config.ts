@@ -6,3 +6,9 @@ export const config = {
   /** "supabase" (default) or "dev" — local only, pairs with the backend's AUTH_DEV_BYPASS. */
   authMode: (process.env.NEXT_PUBLIC_AUTH_MODE ?? "supabase") as "supabase" | "dev",
 };
+
+/** Browser Maps JavaScript key (referrer-restricted; public by design). Empty → built-in fallback map. */
+export const mapsConfig = {
+  apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "",
+  mapId: process.env.NEXT_PUBLIC_GOOGLE_MAP_ID ?? "DEMO_MAP_ID",
+};

@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/meta/areas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Areas */
+        get: operations["list_areas_meta_areas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/meta/import-schema/{kind}": {
         parameters: {
             query?: never;
@@ -85,6 +102,61 @@ export interface paths {
         get: operations["list_accounts_workspaces__workspace_id__accounts_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/discovery-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Discovery Runs */
+        get: operations["list_discovery_runs_workspaces__workspace_id__discovery_runs_get"];
+        put?: never;
+        /**
+         * Create Discovery Run
+         * @description Plan a run and price it. Nothing is spent until the run is confirmed.
+         */
+        post: operations["create_discovery_run_workspaces__workspace_id__discovery_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/discovery-runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Discovery Run */
+        get: operations["get_discovery_run_workspaces__workspace_id__discovery_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/discovery-runs/{run_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Discovery Run */
+        post: operations["confirm_discovery_run_workspaces__workspace_id__discovery_runs__run_id__confirm_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -207,6 +279,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/workspaces/{workspace_id}/map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Map Data */
+        get: operations["map_data_workspaces__workspace_id__map_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/workspaces/{workspace_id}/match-reviews": {
         parameters: {
             query?: never;
@@ -235,6 +324,116 @@ export interface paths {
         put?: never;
         /** Decide */
         post: operations["decide_workspaces__workspace_id__match_reviews__review_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Plans */
+        get: operations["list_plans_workspaces__workspace_id__plans_get"];
+        put?: never;
+        /** Create Coverage Plan */
+        post: operations["create_coverage_plan_workspaces__workspace_id__plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/plans/{plan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Plan */
+        get: operations["get_plan_workspaces__workspace_id__plans__plan_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/plans/{plan_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Plan */
+        get: operations["export_plan_workspaces__workspace_id__plans__plan_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Profiles */
+        get: operations["list_profiles_workspaces__workspace_id__profiles_get"];
+        put?: never;
+        /**
+         * Create Profile
+         * @description Compile plain-language ICP into a draft spec with Gemini. The user reviews before activating.
+         */
+        post: operations["create_profile_workspaces__workspace_id__profiles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/profiles/{profile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Update Profile
+         * @description Edit a draft. Active profiles are immutable (DB trigger); create a new version instead.
+         */
+        put: operations["update_profile_workspaces__workspace_id__profiles__profile_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/profiles/{profile_id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate Profile */
+        post: operations["activate_profile_workspaces__workspace_id__profiles__profile_id__activate_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -288,6 +487,19 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** AreaOut */
+        AreaOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Radius Km */
+            radius_km: number;
+        };
         /** Body_upload_workspaces__workspace_id__imports_post */
         Body_upload_workspaces__workspace_id__imports_post: {
             /** File */
@@ -319,6 +531,48 @@ export interface components {
              */
             value_proposition: string;
         };
+        /** DiscoveryProfileSpec */
+        DiscoveryProfileSpec: {
+            /** Disqualifiers */
+            disqualifiers?: components["schemas"]["Disqualifier"][];
+            /** Icp Summary */
+            icp_summary: string;
+            pitch?: components["schemas"]["PitchSettings"];
+            /**
+             * Schema Version
+             * @default 1
+             * @constant
+             */
+            schema_version: 1;
+            /** Segments */
+            segments: components["schemas"]["Segment"][];
+            /** Signals */
+            signals?: components["schemas"]["Signal"][];
+        };
+        /** Disqualifier */
+        Disqualifier: {
+            /**
+             * Extractor
+             * @enum {string}
+             */
+            extractor: "field_equals" | "field_in" | "keyword_present";
+            feature: components["schemas"]["Feature"];
+            /** Keywords */
+            keywords?: string[];
+            /** Values */
+            values?: string[];
+        };
+        /**
+         * Extractor
+         * @enum {string}
+         */
+        Extractor: "numeric_threshold" | "field_equals" | "field_in" | "keyword_present" | "field_present";
+        /**
+         * Feature
+         * @description Features available for every discovered business (from Places Details). Generic, not industry data.
+         * @enum {string}
+         */
+        Feature: "rating" | "review_count" | "business_status" | "types" | "primary_type" | "name" | "website" | "phone";
         /** FieldMapping */
         FieldMapping: {
             /**
@@ -405,6 +659,212 @@ export interface components {
             /** Targets */
             targets: components["schemas"]["TargetOut"][];
         };
+        /** MapCell */
+        MapCell: {
+            /** Active Customers */
+            active_customers: number;
+            /** Coverage Class */
+            coverage_class: string;
+            /** Data Confidence */
+            data_confidence: number;
+            /** H3 */
+            h3: string;
+            /** Icp Prospects */
+            icp_prospects: number;
+            /** Lapsed Customers */
+            lapsed_customers: number;
+            /** Penetration */
+            penetration: number | null;
+        };
+        /** MapOut */
+        MapOut: {
+            /** Cells */
+            cells: components["schemas"]["MapCell"][];
+            /** Points */
+            points: components["schemas"]["MapPoint"][];
+            /** Profile Id */
+            profile_id: string | null;
+        };
+        /** MapPoint */
+        MapPoint: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Name */
+            name: string;
+            /** Score */
+            score: number | null;
+            /** Status */
+            status: string;
+            /** Why */
+            why: string[];
+        };
+        /** PitchSettings */
+        PitchSettings: {
+            /**
+             * Guidance
+             * @default
+             */
+            guidance: string;
+            /** Languages */
+            languages?: string[];
+            /**
+             * Tone
+             * @default consultative
+             */
+            tone: string;
+        };
+        /** PlacesQuery */
+        PlacesQuery: {
+            /** Included Type */
+            included_type?: string | null;
+            /** Text Query */
+            text_query: string;
+        };
+        /** PlanCreate */
+        PlanCreate: {
+            /**
+             * Name
+             * @default Coverage plan
+             */
+            name: string;
+            params: components["schemas"]["PlanParams"];
+        };
+        /** PlanDay */
+        PlanDay: {
+            /** Date */
+            date: string | null;
+            /** Day Index */
+            day_index: number;
+            /** Distance Km */
+            distance_km: number;
+            /** Nav Links */
+            nav_links: string[];
+            /** Stops */
+            stops: components["schemas"]["PlanStop"][];
+            /** Work Minutes */
+            work_minutes: number;
+        };
+        /** PlanOut */
+        PlanOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Params */
+            params: {
+                [key: string]: unknown;
+            };
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: {
+                [key: string]: unknown;
+            } | null;
+            /** Territories */
+            territories: components["schemas"]["PlanTerritory"][];
+        };
+        /** PlanParams */
+        PlanParams: {
+            /**
+             * Day Start
+             * Format: time
+             * @default 09:00:00
+             */
+            day_start: string;
+            /** Days */
+            days: number;
+            /**
+             * Generate Pitches
+             * @default true
+             */
+            generate_pitches: boolean;
+            /**
+             * Include Lapsed
+             * @default true
+             */
+            include_lapsed: boolean;
+            /**
+             * Max Stops
+             * @default 400
+             */
+            max_stops: number;
+            /**
+             * Min Score
+             * @default 50
+             */
+            min_score: number;
+            /** Office */
+            office?: [
+                number,
+                number
+            ] | null;
+            /** Reps */
+            reps: string[];
+            /**
+             * Service Minutes
+             * @default 30
+             */
+            service_minutes: number;
+            /** Start Date */
+            start_date?: string | null;
+            /**
+             * Work Minutes
+             * @default 480
+             */
+            work_minutes: number;
+        };
+        /** PlanStop */
+        PlanStop: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /** Eta */
+            eta: string | null;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Name */
+            name: string;
+            /** Order */
+            order: number;
+            /** Phone */
+            phone: string | null;
+            /** Pitch Ar */
+            pitch_ar: string | null;
+            /** Pitch En */
+            pitch_en: string | null;
+            /** Score */
+            score: number | null;
+            /** Status */
+            status: string;
+        };
+        /** PlanTerritory */
+        PlanTerritory: {
+            /** Days */
+            days: components["schemas"]["PlanDay"][];
+            /** Rep */
+            rep: string;
+            /** Stop Count */
+            stop_count: number;
+        };
         /** PreviewOut */
         PreviewOut: {
             /** Problems */
@@ -422,6 +882,42 @@ export interface components {
             values: {
                 [key: string]: string;
             };
+        };
+        /** ProfileCreate */
+        ProfileCreate: {
+            /** Icp Text */
+            icp_text: string;
+            /**
+             * Signals Text
+             * @default
+             */
+            signals_text: string;
+        };
+        /** ProfileOut */
+        ProfileOut: {
+            compiled: components["schemas"]["DiscoveryProfileSpec"] | null;
+            /** Compiler */
+            compiler: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Input */
+            input: {
+                [key: string]: unknown;
+            };
+            /** Status */
+            status: string;
+            /** Version */
+            version: number;
         };
         /** ReviewDecision */
         ReviewDecision: {
@@ -448,6 +944,74 @@ export interface components {
             score: number;
             /** Status */
             status: string;
+        };
+        /** RunCreate */
+        RunCreate: {
+            /** Area Key */
+            area_key?: string | null;
+            /** Label */
+            label?: string | null;
+            /** Lat */
+            lat?: number | null;
+            /** Lng */
+            lng?: number | null;
+            /** Radius Km */
+            radius_km?: number | null;
+        };
+        /** RunOut */
+        RunOut: {
+            /** Actual Cost Usd */
+            actual_cost_usd: number | null;
+            /** Budget Usd */
+            budget_usd: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Est Cost Usd */
+            est_cost_usd: number | null;
+            /** Finished At */
+            finished_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Stats */
+            stats: {
+                [key: string]: unknown;
+            } | null;
+            /** Status */
+            status: string;
+        };
+        /** Segment */
+        Segment: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Places Queries */
+            places_queries: components["schemas"]["PlacesQuery"][];
+        };
+        /** Signal */
+        Signal: {
+            extractor: components["schemas"]["Extractor"];
+            feature: components["schemas"]["Feature"];
+            /** Gte */
+            gte?: number | null;
+            /** Id */
+            id: string;
+            /** Keywords */
+            keywords?: string[];
+            /** Label */
+            label: string;
+            /** Lte */
+            lte?: number | null;
+            /** Values */
+            values?: string[];
+            /** Weight */
+            weight: number;
         };
         /** TargetOut */
         TargetOut: {
@@ -571,6 +1135,26 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    list_areas_meta_areas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AreaOut"][];
                 };
             };
         };
@@ -767,6 +1351,144 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AccountPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_discovery_runs_workspaces__workspace_id__discovery_runs_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_discovery_run_workspaces__workspace_id__discovery_runs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_discovery_run_workspaces__workspace_id__discovery_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                run_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_discovery_run_workspaces__workspace_id__discovery_runs__run_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                run_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
                 };
             };
             /** @description Validation Error */
@@ -1028,6 +1750,41 @@ export interface operations {
             };
         };
     };
+    map_data_workspaces__workspace_id__map_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MapOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_reviews_workspaces__workspace_id__match_reviews_get: {
         parameters: {
             query?: {
@@ -1087,6 +1844,288 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_plans_workspaces__workspace_id__plans_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_coverage_plan_workspaces__workspace_id__plans_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_plan_workspaces__workspace_id__plans__plan_id__get: {
+        parameters: {
+            query?: {
+                include_routes?: boolean;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                plan_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_plan_workspaces__workspace_id__plans__plan_id__export_get: {
+        parameters: {
+            query?: {
+                fmt?: "csv" | "xlsx";
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                plan_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_profiles_workspaces__workspace_id__profiles_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_profile_workspaces__workspace_id__profiles_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_profile_workspaces__workspace_id__profiles__profile_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                profile_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscoveryProfileSpec"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    activate_profile_workspaces__workspace_id__profiles__profile_id__activate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                profile_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
             };
             /** @description Validation Error */
             422: {

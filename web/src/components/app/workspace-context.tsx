@@ -19,8 +19,12 @@ export function useWorkspace(): Workspace {
 
 const NAV = [
   { href: "imports", label: "Imports" },
+  { href: "icp", label: "Ideal customer" },
+  { href: "discovery", label: "Discovery" },
+  { href: "map", label: "Coverage map" },
+  { href: "plans", label: "Plans" },
   { href: "accounts", label: "Accounts" },
-  { href: "reviews", label: "Duplicate reviews" },
+  { href: "reviews", label: "Duplicates" },
 ];
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
@@ -39,7 +43,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
         <span className="font-semibold" dir="auto">
           {data.name}
         </span>
-        <nav className="flex gap-1">
+        <nav className="flex flex-wrap gap-1">
           {NAV.map((n) => {
             const href = `/w/${workspaceId}/${n.href}`;
             const active = pathname.startsWith(href);
