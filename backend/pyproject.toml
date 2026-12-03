@@ -7,8 +7,10 @@ dependencies = [
     "asyncpg>=0.32.0",
     "fastapi>=0.165.0",
     "google-genai>=3.6.1",
+    "h3>=4.5.1",
     "httpx>=0.28.1",
     "openpyxl>=3.1.5",
+    "ortools>=9.15.6755",
     "pandas>=3.1.1",
     "phonenumbers>=9.0.44",
     "procrastinate>=3.12.0",
@@ -56,7 +58,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["app/db/migrations/versions/"]
 
 [[tool.mypy.overrides]]
-module = ["procrastinate.*", "tldextract.*", "phonenumbers.*", "openpyxl.*"]
+module = ["procrastinate.*", "tldextract.*", "phonenumbers.*", "openpyxl.*", "h3.*", "h3", "ortools.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

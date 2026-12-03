@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import accounts, imports, workspaces
+from app.api import accounts, demo, imports, workspaces
 from app.db.session import dispose_engine
 from app.settings import get_settings
 
@@ -40,6 +40,8 @@ def create_app() -> FastAPI:
     api.include_router(imports.router)
     api.include_router(imports.meta_router)
     api.include_router(accounts.router)
+    api.include_router(demo.router)
+    api.include_router(demo.meta_router)
 
     @api.get("/health", tags=["meta"])
     async def health() -> dict[str, str]:

@@ -39,6 +39,14 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-flash-latest"
     llm_send_sample_values: bool = True  # False → the column mapper sends headers only
+    # Cloud sessions: the egress proxy injects the real Gemini key, so the SDK gets a placeholder.
+    gemini_key_from_proxy: bool = False
+
+    # Google Places (discovery). Key optional: in cloud sessions the egress proxy injects it.
+    google_places_api_key: SecretStr | None = None
+    places_base_url: str = "https://places.googleapis.com/v1"
+    discovery_run_budget_usd: float = 20.0
+    places_cache_ttl_days: int = 30
 
     # Geocoding
     opencage_api_key: SecretStr | None = None

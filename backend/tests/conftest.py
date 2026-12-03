@@ -88,12 +88,14 @@ def owner_conn(database: str) -> Iterator[psycopg.Connection[Any]]:
 async def db(database: str) -> AsyncIterator[str]:
     """Clean slate per test (TRUNCATE cascades from workspaces to every tenant table)."""
     from app.adapters.geocoding import set_geocoders
+    from app.adapters.google_places import set_places_client
     from app.adapters.llm import set_llm_client
     from app.db.session import dispose_engine
 
     yield database
     set_llm_client(None)
     set_geocoders(None)
+    set_places_client(None)
     await dispose_engine()
     with psycopg.connect(database, autocommit=True) as conn:
         conn.execute("TRUNCATE workspaces, api_usage_ledger, provider_query_cache CASCADE")

@@ -9,7 +9,8 @@ Rules (docs/schema.md "Entity resolution order"):
    No coordinates on either side: exact name and no conflicting identifier → link;
    near-identical name (≥0.9), or exact name with a conflicting phone/domain/ID → review.
 4. Two or more equally strong name-only matches → review (ambiguous), never a silent pick.
-5. Otherwise → new.
+5. Two records with different Google place IDs are distinct businesses → never linked.
+6. Otherwise → new.
 """
 
 from __future__ import annotations
@@ -83,6 +84,10 @@ def score_candidate(inc: Incoming, c: Candidate) -> tuple[float, dict[str, objec
     if key:
         ev["matched_on"] = [key]
         return 1.0, ev
+    # Google already says these are different places (e.g. two shops in one building): never merge.
+    if inc.google_place_id and c.google_place_id and inc.google_place_id != c.google_place_id:
+        ev["conflicts"] = ["google_place_id"]
+        return 0.0, ev
     phone_eq = bool(inc.phone_e164 and inc.phone_e164 == c.phone_e164)
     domain_eq = bool(inc.website_domain and inc.website_domain == c.website_domain)
     ev["phone_eq"], ev["domain_eq"] = phone_eq, domain_eq

@@ -10,7 +10,7 @@ api:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
 
 worker:
-	cd backend && uv run procrastinate --app=app.workers.app.app worker --queues=imports
+	cd backend && uv run procrastinate --app=app.workers.app.app worker --queues=imports,discovery,plans
 
 web:
 	cd web && pnpm dev

@@ -17,8 +17,10 @@ def get_llm_client() -> LLMClient | None:
     if _override is not None:
         return _override
     s = get_settings()
-    if s.gemini_api_key is None:
-        return None
     from app.adapters.llm.gemini import GeminiClient
 
-    return GeminiClient(s.gemini_api_key.get_secret_value(), s.gemini_model)
+    if s.gemini_api_key is not None:
+        return GeminiClient(s.gemini_api_key.get_secret_value(), s.gemini_model)
+    if s.gemini_key_from_proxy:
+        return GeminiClient("proxy-injected", s.gemini_model)
+    return None

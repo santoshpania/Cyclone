@@ -11,6 +11,7 @@ geocoder:
   google_geocode:     {usd_per_unit: 0.005, verified_at: null, note: "Geocoding API, per request"}
 google_places:
   text_search_ids_only: {usd_per_unit: 0.0, verified_at: null, note: "IDs-only field mask tier"}
+  place_details_basic: {usd_per_unit: 0.005, verified_at: null, note: "basic details tier"}
   place_details_contact: {usd_per_unit: 0.025, verified_at: null, note: "phone/website/rating tier"}
 google_routes:
   compute_routes_optimized: {usd_per_unit: 0.015, verified_at: null, note: "optimizeWaypointOrder tier"}

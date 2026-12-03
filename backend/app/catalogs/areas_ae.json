@@ -1,0 +1,20 @@
+{
+  "_comment": "Demo territories: APPROXIMATE district centres and radii (km) for the UAE. Geography only, not industry data. Refine with OSM admin boundaries in Phase 2 proper.",
+  "areas": [
+    {"key": "dubai-al-quoz", "label": "Al Quoz (Dubai)", "lat": 25.1400, "lng": 55.2350, "radius_km": 3.0},
+    {"key": "dubai-al-barsha", "label": "Al Barsha (Dubai)", "lat": 25.1120, "lng": 55.2000, "radius_km": 2.5},
+    {"key": "dubai-deira", "label": "Deira (Dubai)", "lat": 25.2710, "lng": 55.3120, "radius_km": 2.5},
+    {"key": "dubai-bur-dubai", "label": "Bur Dubai (Dubai)", "lat": 25.2550, "lng": 55.2950, "radius_km": 2.0},
+    {"key": "dubai-karama", "label": "Karama (Dubai)", "lat": 25.2460, "lng": 55.3030, "radius_km": 1.2},
+    {"key": "dubai-jumeirah", "label": "Jumeirah (Dubai)", "lat": 25.2050, "lng": 55.2500, "radius_km": 3.0},
+    {"key": "dubai-business-bay", "label": "Business Bay (Dubai)", "lat": 25.1860, "lng": 55.2750, "radius_km": 1.8},
+    {"key": "dubai-marina", "label": "Dubai Marina / JLT", "lat": 25.0750, "lng": 55.1410, "radius_km": 2.0},
+    {"key": "dubai-al-qusais", "label": "Al Qusais (Dubai)", "lat": 25.2760, "lng": 55.3780, "radius_km": 2.5},
+    {"key": "dubai-silicon-oasis", "label": "Dubai Silicon Oasis", "lat": 25.1210, "lng": 55.3800, "radius_km": 2.0},
+    {"key": "sharjah-al-majaz", "label": "Al Majaz (Sharjah)", "lat": 25.3250, "lng": 55.3880, "radius_km": 1.5},
+    {"key": "sharjah-al-nahda", "label": "Al Nahda (Sharjah)", "lat": 25.3020, "lng": 55.3750, "radius_km": 1.5},
+    {"key": "abudhabi-al-khalidiyah", "label": "Al Khalidiyah (Abu Dhabi)", "lat": 24.4700, "lng": 54.3500, "radius_km": 1.5},
+    {"key": "abudhabi-al-reem", "label": "Al Reem Island (Abu Dhabi)", "lat": 24.4970, "lng": 54.4050, "radius_km": 1.8},
+    {"key": "abudhabi-musaffah", "label": "Musaffah (Abu Dhabi)", "lat": 24.3500, "lng": 54.5000, "radius_km": 4.0}
+  ]
+}

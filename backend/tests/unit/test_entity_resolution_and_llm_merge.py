@@ -56,6 +56,13 @@ def test_two_equally_good_name_matches_are_ambiguous() -> None:
     assert d.kind == "review" and len(d.reviews) == 2
 
 
+def test_different_google_place_ids_are_never_merged() -> None:
+    d = decide(Incoming(google_place_id="B"), [cand(google_place_id="A", name_sim=0.98, distance_m=5.0)])
+    assert d.kind == "new"
+    same = decide(Incoming(google_place_id="A"), [cand(google_place_id="A", name_sim=0.1, distance_m=900.0)])
+    assert same.kind == "link"
+
+
 def test_decide_no_candidates() -> None:
     assert decide(Incoming(phone_e164="+1"), []).kind == "new"
 
