@@ -1,0 +1,24 @@
+FROM node:22-slim
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN --mount=type=secret,id=ca,required=false \
+    if [ -f /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca; fi; npm install -g pnpm@10.28.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=secret,id=ca,required=false \
+    if [ -f /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca; fi; pnpm install --frozen-lockfile
+COPY . .
+# NEXT_PUBLIC_* values are inlined at build time.
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ARG NEXT_PUBLIC_AUTH_MODE=dev
+ARG NEXT_PUBLIC_DEV_USER_ID=00000000-0000-4000-8000-000000000001
+ARG NEXT_PUBLIC_GOOGLE_MAPS_KEY=
+ARG NEXT_PUBLIC_GOOGLE_MAP_ID=DEMO_MAP_ID
+ARG NEXT_PUBLIC_SUPABASE_URL=
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY=
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_PUBLIC_AUTH_MODE=$NEXT_PUBLIC_AUTH_MODE \
+    NEXT_PUBLIC_DEV_USER_ID=$NEXT_PUBLIC_DEV_USER_ID NEXT_PUBLIC_GOOGLE_MAPS_KEY=$NEXT_PUBLIC_GOOGLE_MAPS_KEY \
+    NEXT_PUBLIC_GOOGLE_MAP_ID=$NEXT_PUBLIC_GOOGLE_MAP_ID NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL \
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
+RUN pnpm build
+EXPOSE 3000
+CMD ["pnpm", "start", "-p", "3000"]

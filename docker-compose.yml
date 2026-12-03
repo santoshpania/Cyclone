@@ -1,4 +1,19 @@
-# Local development database. Supabase provides the same Postgres + PostGIS in production.
+# Local development: `docker compose up -d db` (PostGIS only).
+# Full demo on a laptop: `docker compose --profile demo up --build` → http://localhost:3000
+# Optional keys come from a root .env file (see .env.example).
+x-backend-env: &backend-env
+  ENVIRONMENT: development
+  DATABASE_URL: postgresql://app_backend:demo-app-password@db:5432/cyclone
+  MIGRATIONS_DATABASE_URL: postgresql://postgres:postgres@db:5432/cyclone
+  APP_DB_PASSWORD: demo-app-password
+  AUTH_DEV_BYPASS: "true"
+  CORS_ORIGINS: '["http://localhost:3000"]'
+  STORAGE_LOCAL_ROOT: /data/storage
+  GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  OPENCAGE_API_KEY: ${OPENCAGE_API_KEY:-}
+  DISCOVERY_RUN_BUDGET_USD: ${DISCOVERY_RUN_BUDGET_USD:-20}
+
 services:
   db:
     image: postgis/postgis:16-3.4
@@ -11,5 +26,48 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres -d cyclone"]
       interval: 2s
       retries: 30
+
+  migrate:
+    profiles: [demo]
+    build: ./backend
+    environment: *backend-env
+    command: ["python", "scripts/dev_db.py"]
+    depends_on: { db: { condition: service_healthy } }
+
+  seed:
+    profiles: [demo]
+    build: ./backend
+    environment: *backend-env
+    volumes: ["./demo/seed:/seed:ro"]
+    # Imports demo/seed if present (record one with `make demo-seed-export WS=<id>`); otherwise no-op.
+    command: ["sh", "-c", "if [ -f /seed/manifest.json ]; then python scripts/demo_seed.py import /seed --member-user 00000000-0000-4000-8000-000000000001 || true; else echo 'no seed'; fi"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  api:
+    profiles: [demo]
+    build: ./backend
+    environment: *backend-env
+    ports: ["8000:8000"]
+    volumes: ["storage:/data/storage"]
+    depends_on: { seed: { condition: service_completed_successfully } }
+
+  worker:
+    profiles: [demo]
+    build: ./backend
+    environment: *backend-env
+    command: ["procrastinate", "--app=app.workers.app.app", "worker", "--queues=imports,discovery,plans"]
+    volumes: ["storage:/data/storage"]
+    depends_on: { seed: { condition: service_completed_successfully } }
+
+  web:
+    profiles: [demo]
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_GOOGLE_MAPS_KEY: ${NEXT_PUBLIC_GOOGLE_MAPS_KEY:-}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
 volumes:
   pgdata:
+  storage:

@@ -15,21 +15,23 @@ web/                       Next.js 16 App Router, TS strict, Tailwind v4, hand-w
   src/lib/auth.tsx         single module-level auth store (Supabase, or dev mode)
 backend/
   app/api/                 FastAPI routers (thin: auth, validation, enqueue)
-  app/domain/              pure logic: normalisers, entity resolution (later: scoring, coverage, balancing)
+  app/domain/              pure logic: normalisers, entity resolution, grid (H3), scoring, coverage, routing
   app/imports/             import pipeline pieces: reader, targets/transforms, heuristics, LLM mapper
   app/services/            DB orchestration: import runner, resolution writes, rollups, reviews, UsageMeter
   app/catalogs/            bundled reference data (header synonyms, legal forms, MX providers, tech
                            fingerprints; Phase 2 adds Places types + OSM taginfo via scripts/catalogs/)
   app/config/pricing.yaml  per-SKU cost estimates used by UsageMeter (verify before production)
-  app/adapters/            the ONLY modules that do network I/O: llm, geocoding, storage (later: osm,
-                           google_places, google_routes, dns, web)
+  app/adapters/            the ONLY modules that do network I/O: llm, geocoding, storage, google_places
+                           (field_masks.py = the only place masks live); later: osm, google_routes, dns, web
+  app/profile/             DiscoveryProfileSpec (v1 demo subset), Gemini ICP planner
   app/workers/             procrastinate tasks (Postgres-backed queue) + dispatch
   app/db/                  session (sets app.workspace_id / app.user_id), Alembic migrations;
                            migrations/sql/0001_init.sql is the schema (docs/schema.sql symlinks to it)
   scripts/                 dev_db.py, export_openapi.py, catalogs/refresh_*.py
   tests/                   unit/, integration/ (real PostGIS), fixtures/imports/
 docs/                      schema.sql (symlink), schema.md, adr/
-docker-compose.yml         local PostGIS (Supabase in production)
+docker-compose.yml         local PostGIS; `--profile demo` = full stack (api, worker, web, migrate, seed)
+demo/seed/                 recorded demo workspace (git-ignored: contains Google data, expires in 30 days)
 ```
 
 ## Commands

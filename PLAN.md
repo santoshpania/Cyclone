@@ -64,6 +64,25 @@ Status: built on branch `phase-1/foundation`. Exit criteria met in the automated
 
 ---
 
+## Demo slice (branch `demo/phase-2-4-slice`) — thin end-to-end, NOT Phases 2–4 complete
+
+Built for a pitch demo (see `docs/adr/0003-demo-slice.md`). Everything below works end to end and is tested, but with the shortcuts listed. The Phase 2–4 checkboxes further down stay unticked until each is built properly.
+
+- [x] ICP planner (Gemini → validated spec subset), review/edit draft, activate (immutable), re-score on activation
+- [x] Discovery: preset areas / point + radius → H3 cells → IDs-only Text Search (shared cache, saturation split) → Details for new IDs only (≤30-day storage) → entity resolution
+- [x] Cost guards: field-mask tiers enforced before HTTP, budget reserved before every paid call, $20 run cap, repeat runs served from cache at $0
+- [x] Deterministic scoring + per-cell coverage classification
+- [x] Coverage map: Google Maps (with key) or offline SVG fallback; hex cells, score-coloured pins, reasons
+- [x] Coverage plans: balanced territories, OR-Tools day routes, chunked nav links, en/ar visit pitches, CSV/XLSX export with attribution
+- [x] Offline demo: `scripts/demo_seed.py` export/import; `docker compose --profile demo up --build`
+- [ ] **Live run with real Google Places + Gemini keys** (code is tested against mocks and a local stand-in only)
+- [ ] Record the real demo seed (`make demo-seed-export WS=<id>`) after the live run; it expires 30 days after recording
+- [ ] Browser Maps JavaScript key for the Google map (otherwise the offline map is shown)
+
+**Not in the slice:** OSM discovery, registry matching, polygon drawing, customer grounding, golden evals, website/DNS enrichment, LLM qualification, evidence-cited pitch validation, Google Routes polylines, visit check-ins, marker clustering, nightly purge of expired Google fields.
+
+---
+
 ## Phase 2 — AI ICP configurator & multi-source discovery
 
 ### Profile spec

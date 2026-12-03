@@ -4,7 +4,7 @@ Industry-agnostic AI platform for territory coverage, virgin-market discovery an
 
 You describe your products and ideal customer in plain language. Cyclone turns that into discovery rules for OpenStreetMap, Google Places and public registries. It enriches and scores the businesses it finds, maps them against your existing customers to show covered, under-covered and virgin territory, and builds balanced multi-day rep routes with exportable contact lists and AI-written pitches.
 
-**Status:** Phase 1 (foundation + AI-assisted import of customer lists and order history) is built. See [`PLAN.md`](PLAN.md).
+**Status:** Phase 1 (foundation + AI-assisted import) is built. A thin end-to-end demo of discovery → coverage map → rep routes is on branch `demo/phase-2-4-slice` (see [`PLAN.md`](PLAN.md) and [`docs/adr/0003-demo-slice.md`](docs/adr/0003-demo-slice.md)).
 
 | Doc | What's in it |
 |---|---|
@@ -47,6 +47,23 @@ cd web && cp ../.env.example .env.local && pnpm install && pnpm dev
 Without a Supabase project, use local dev sign-in: set `AUTH_DEV_BYPASS=true` in `backend/.env` and `NEXT_PUBLIC_AUTH_MODE=dev` in `web/.env.local`. The API refuses the bypass outside `ENVIRONMENT=development`.
 
 Optional keys: `GEMINI_API_KEY` (AI column mapping for headers the heuristics can't place), `OPENCAGE_API_KEY` (geocoding addresses that have no coordinates).
+
+## Run the demo on a laptop
+
+Requirements: Docker. Put any keys you have in a root `.env` (all optional): `GOOGLE_PLACES_API_KEY`, `GEMINI_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_KEY`.
+
+```bash
+docker compose --profile demo up --build
+```
+
+Open http://localhost:3000 and choose **Continue as dev user**. Then:
+
+1. **Imports:** upload your customer list.
+2. **Ideal customer:** describe your ICP and activate the rules (needs the Gemini key).
+3. **Discovery:** pick an area, check the price, then confirm (needs the Places key; each run is capped at $20).
+4. **Coverage map**, then **Plans**: view coverage, generate routes and download Excel.
+
+**Offline fallback.** After a good live run, record it with `make demo-seed-export WS=<workspace id>` (the id is in the URL). Then `docker compose --profile demo up` loads `demo/seed` on a fresh database, and the demo works with no keys or network. The seed holds Google data, so it expires 30 days after recording; it is git-ignored and must not be committed.
 
 ## Tests
 

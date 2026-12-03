@@ -30,3 +30,9 @@ gen-api:          ## regenerate the typed web client from the backend's OpenAPI
 
 check-terms:
 	./scripts/check_no_industry_terms.sh
+
+demo:             ## full stack on this machine → http://localhost:3000 (keys from .env)
+	docker compose --profile demo up --build
+
+demo-seed-export: ## record a workspace as the offline demo seed: make demo-seed-export WS=<workspace id>
+	cd backend && uv run python scripts/demo_seed.py export $(WS) ../demo/seed

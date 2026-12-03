@@ -32,7 +32,7 @@ export function LoginForm() {
         <Button
           className="w-full"
           onClick={() => {
-            devSignIn(window.localStorage.getItem("cyclone.devUserId") ?? crypto.randomUUID());
+            devSignIn(config.devUserId || window.localStorage.getItem("cyclone.devUserId") || crypto.randomUUID());
             router.replace(nextPath());
           }}
         >

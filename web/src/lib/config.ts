@@ -5,6 +5,8 @@ export const config = {
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   /** "supabase" (default) or "dev" — local only, pairs with the backend's AUTH_DEV_BYPASS. */
   authMode: (process.env.NEXT_PUBLIC_AUTH_MODE ?? "supabase") as "supabase" | "dev",
+  /** Dev mode only: a fixed user id (so a seeded demo workspace is visible after sign-in). */
+  devUserId: process.env.NEXT_PUBLIC_DEV_USER_ID ?? "",
 };
 
 /** Browser Maps JavaScript key (referrer-restricted; public by design). Empty → built-in fallback map. */
